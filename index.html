@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>短歌タイプライター</title>
+    <link rel="preload" href="fonts/BestTen-DOT.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- タイトル（画面上部） -->
+      <header class="app__header">
+        <h1>短歌タイプライター</h1>
+      </header>
+
+      <!-- 上部：表示エリア -->
+      <section class="screen" aria-label="表示">
+        <div id="displayBox" class="dialog-box">
+          <div id="output" class="output" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </section>
+
+      <!-- 下部：タイトル＋入力＋コントロール -->
+      <section class="bottom-panel" aria-label="操作">
+
+        <section class="editor" aria-label="入力">
+          <label for="inputText" class="sr-only">短歌を入力</label>
+          <textarea id="inputText" rows="8" spellcheck="false">春の夜の
+夢の浮橋
+とだえして
+峰に別るる
+横雲の空</textarea>
+        </section>
+
+        <section class="controls" aria-label="設定">
+          <div class="control">
+            <label for="speed">表示速度</label>
+            <input id="speed" type="range" min="10" max="200" step="5" value="60" />
+            <span id="speedVal" class="value">60ms/字</span>
+          </div>
+          <div class="control">
+            <label for="volume">音量</label>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0" />
+            <span id="volumeVal" class="value">0%</span>
+          </div>
+          <div class="control">
+            <label for="fontSize">文字サイズ</label>
+            <input id="fontSize" type="range" min="12" max="48" step="1" value="24" />
+            <span id="fontSizeVal" class="value">24px</span>
+          </div>
+          <div class="buttons">
+            <button id="randomBtn">おまかせ短歌</button>
+            <button id="playBtn">再生</button>
+            <button id="pauseBtn">一時停止</button>
+            <button id="resetBtn">リセット</button>
+            <button id="loopBtn" class="toggle" aria-pressed="false" title="ループ">ループ</button>
+          </div>
+        </section>
+      </section>
+      <footer class="app__footer">@2025 susugames</footer>
+    </main>
+
+    <!-- タイプ音 -->
+    <audio id="typeSound" src="sounds/type.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+  </body>
+  </html>

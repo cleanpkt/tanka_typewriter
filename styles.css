@@ -1,0 +1,191 @@
+@font-face {
+  font-family: 'BestTenDot';
+  src: url('fonts/BestTen-DOT.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f7f7f7;          /* white/gray only */
+  --ink: #111;
+  --ink-muted: #666;
+  --frame: #000;          /* black frame */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: BestTenDot, system-ui, -apple-system, Segoe UI, Roboto, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+}
+
+.app {
+  max-width: 720px;
+  padding: 16px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto auto auto; /* 余白を生まず自然な縦並び */
+  gap: 0; /* 行間は個別に調整 */
+  min-height: 100vh;
+}
+
+.app__header h1 {
+  font-size: 20px;
+  margin: 8px; 
+  letter-spacing: 1px;
+}
+
+.bottom-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.control label { font-size: 14px; }
+.control .value { min-width: 64px; text-align: right; font-size: 12px; opacity: 0.8; }
+
+/* ローマ字→かな と ループ の間隔調整（全角スペース1個のみ） */
+.control-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0; /* 間隔は全角スペースの1個分のみ */
+}
+.control-inline .ide-space { display: inline-block; }
+
+.buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: 2px solid var(--frame);
+  background: #fff;
+  color: var(--ink);
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  box-shadow: 0 2px 0 #000;
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(1px); box-shadow: 0 0 0 #000 inset; }
+
+/* トグルボタン（ループON時はへこんだ見た目・グレー） */
+button.toggle.active {
+  background: #e0e0e0;
+  color: #111;
+  box-shadow: inset 0 2px 0 #000;
+  transform: translateY(1px);
+}
+
+.editor textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--frame);
+  background: #fff;
+  color: var(--ink);
+  resize: none;            /* 固定サイズ */
+  height: 120px;           /* 現在の半分の高さ */
+  overflow: auto;          /* 内容のみスクロール */
+  line-height: 1.6;
+}
+
+/* Retro Game Boy-like dialog frame */
+.screen { display: grid; }
+
+.dialog-box {
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  /* モノクロのリッチな黒枠表現 */
+  border: 2px solid var(--frame);             /* 基本の実線 */
+  box-shadow:
+    0 0 0 2px #000,                              /* 外枠の強調 */
+    inset 0 0 0 2px #000,                        /* 内側の細線 */
+    inset 0 0 0 6px #e9e9e9;                     /* 明るい内縁 */
+  padding: 8px 10px 2px;                        /* 内側余白のみ */
+  height: 260px;                                /* 外側余白を生まず固定 */
+  overflow: auto;                               /* 新しい表示が見えるようスクロール */
+}
+
+/* 角飾りは削除してシンプルに */
+
+.output {
+  white-space: nowrap;   /* 1つの短歌につき1行で表示 */
+  word-break: break-word;
+  line-height: 1.4;      /* 余白感をさらに抑える */
+  font-size: 24px; /* will be overridden by JS */
+}
+
+/* 点滅カーソル */
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  color: var(--ink);
+  animation: blink 1s step-start infinite;
+}
+
+/* タイピング瞬間は点滅を止めて確実に表示 */
+.cursor.typing {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Accessibility helpers */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Range input minimal styling to fit theme */
+input[type="range"] { width: 100%; }
+
+.app__footer {
+  text-align: right;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .app { padding: 12px; gap: 12px; }
+  .controls { grid-template-columns: 1fr; }
+  .editor textarea { height: 90px; }
+  .dialog-box { height: 200px; }
+  .app__header h1 { font-size: 18px; }
+}
+
+@media (min-width: 1024px) {
+  .app { max-width: 860px; }
+  .output { line-height: 1.7; }
+  .dialog-box { height: 320px; }
+}
